@@ -12,7 +12,7 @@ class Admin_auth_controller extends CI_Controller
 
     public function index()
     {
-        $data['title'] = 'Delphi Pet Shop';
+        $data['title'] = 'HiJuDiJe Garden';
 
         $this->form_validation->set_rules('inputUsername', 'Username', 'required');
         $this->form_validation->set_rules('inputPassword', 'Password', 'required');
