@@ -17,6 +17,13 @@ class Produk_gambar_model extends CI_Model
         return $query->result_array();
     }
 
+    public function get_by_id($id)
+    {
+        $this->db->where('id_gambar', $id);
+        $query = $this->db->get($this->_table);
+        return $query->row_array();
+    }
+
     public function hapus($id)
     {
         $this->db->delete($this->_table, array('id_gambar' => $id));

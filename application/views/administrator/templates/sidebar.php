@@ -51,19 +51,19 @@
                </a>
              </li>
              <li class="nav-item">
-               <a href="<?= base_url() ?>adminstrator/produk" class="nav-link">
+               <a href="<?= base_url() ?>administrator/produk" class="nav-link">
                  <i class="far fa-circle nav-icon"></i>
                  <p>Produk</p>
                </a>
              </li>
            </ul>
          </li>
-          <li class="nav-item">
-          <a href="<?= base_url('admin/logout') ?>" class="nav-link">
-            <i class="nav-icon fas fa-th"></i>
-            <p>
-              Logout
-              <span class="right badge badge-danger">New</span>
+         <li class="nav-item">
+           <a href="<?= base_url('admin/logout') ?>" class="nav-link">
+             <i class="nav-icon fas fa-th"></i>
+             <p>
+               Logout
+               <span class="right badge badge-danger">New</span>
              </p>
            </a>
          </li>

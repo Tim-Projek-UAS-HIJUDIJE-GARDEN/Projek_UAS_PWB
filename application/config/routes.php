@@ -61,3 +61,9 @@ $route['administrator/kategori'] = 'administrator/kategori_controller/index';
 $route['administrator/kategori/tambah_kategori'] = 'administrator/kategori_controller/tambah_kategori';
 $route['administrator/kategori/hapus/(:num)'] = 'administrator/kategori_controller/hapus_kategori/$1';
 $route['administrator/kategori/ubah_kategori/(:num)'] = 'administrator/kategori_controller/ubah_kategori/$1';
+
+$route['administrator/produk'] = 'administrator/Produk_controller/index';
+$route['administrator/produk/tambah_produk'] = 'administrator/Produk_controller/tambah_produk';
+$route['administrator/produk/ubah_produk/(:num)'] = 'administrator/Produk_controller/ubah_produk/$1';
+$route['administrator/produk/hapus/(:num)'] = 'administrator/Produk_controller/hapus_produk/$1';
+$route['administrator/produk/hapus_gambar_produk/(:num)/(:num)'] = 'administrator/Produk_controller/hapus_gambar_produk/$1/$2';
