@@ -1,88 +1,40 @@
 <?php
-defined('BASEPATH') OR exit('No direct script access allowed');
+defined('BASEPATH') or exit('No direct script access allowed');
 
-class Produk_kategori_model extends CI_Model
+class produk_kategori_model extends CI_Model
 {
-    private $_table = 'kategori';
-    private $_primary_key = NULL;
-
-    private function _primary_key()
-    {
-        if ($this->_primary_key !== NULL) {
-            return $this->_primary_key;
-        }
-
-        $fields = $this->db->list_fields($this->_table);
-
-        foreach (array('id_kategori', 'kategori_id', 'id') as $candidate) {
-            if (in_array($candidate, $fields, TRUE)) {
-                $this->_primary_key = $candidate;
-                return $this->_primary_key;
-            }
-        }
-
-        foreach ($fields as $field) {
-            if (strpos(strtolower($field), 'id') === 0) {
-                $this->_primary_key = $field;
-                return $this->_primary_key;
-            }
-        }
-
-        return FALSE;
-    }
+    private $_table = "kategori";
 
     public function get_all()
     {
-        return $this->db->get($this->_table)->result_array();
-    }
-
-    public function get_by_id($id)
-    {
-        $key = $this->_primary_key();
-
-        if (!$key) {
-            return NULL;
-        }
-
-        return $this->db
-            ->get_where($this->_table, array($key => $id))
-            ->row_array();
+        $query = $this->db->get($this->_table);
+        return $query->result_array();
     }
 
     public function tambah($data)
     {
-        return $this->db->insert($this->_table, $data);
+        $this->db->insert($this->_table, $data);
+        #untuk check apakah berhasil atau tidak input data
+        return ($this->db->affected_rows() != 1) ? false : true;
+    }
+
+    public function get_by_id($id)
+    {
+        $this->db->where('id_kategori', $id);
+        $query = $this->db->get($this->_table);
+        return $query->row_array();
     }
 
     public function hapus($id)
     {
-        $key = $this->_primary_key();
-
-        if (!$key) {
-            return FALSE;
-        }
-
-        return $this->db->delete(
-            $this->_table,
-            array($key => $id)
-        );
+        $this->db->delete($this->_table, array('id_kategori' => $id));
+        return ($this->db->affected_rows() != 1) ? false : true;
     }
 
-    public function ubah($id, $data)
+    public function ubah($data, $id)
     {
-        $key = $this->_primary_key();
-
-        if (!$key) {
-            return FALSE;
-        }
-
-        return $this->db
-            ->where($key, $id)
-            ->update($this->_table, $data);
-    }
-
-    public function get_primary_key()
-    {
-        return $this->_primary_key();
+        $this->db->where('id_kategori', $id);
+        $this->db->update($this->_table, $data);
+        return ($this->db->affected_rows() != 1) ? false : true;
     }
 }
