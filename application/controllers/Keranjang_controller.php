@@ -21,9 +21,6 @@ class Keranjang_controller extends CI_Controller
         }
     }
 
-    // ==========================================
-    // MENAMPILKAN KERANJANG
-    // ==========================================
     public function index()
     {
         $pelanggan_id = $this->session->userdata('id');
