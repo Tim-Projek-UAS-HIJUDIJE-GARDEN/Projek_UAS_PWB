@@ -133,7 +133,7 @@
                                         </td>
 
                                         <td>
-                                            Rp <?= number_format($item['harga'] ?? 0, 0, ',', '.') ?>
+                                            Rp <?= number_format(isset($item['harga']) ? $item['harga'] : 0, 0, ',', '.') ?>
                                         </td>
 
                                         <td>
@@ -142,7 +142,7 @@
 
                                         <td>
                                             Rp <?= number_format(
-                                                ($item['harga'] ?? 0) * $item['jumlah'],
+                                                (isset($item['harga']) ? $item['harga'] : 0) * $item['jumlah'],
                                                 0, ',', '.'
                                             ) ?>
                                         </td>
@@ -165,14 +165,14 @@
                         <br>
 
                         <strong class="order-total">
-                            Rp <?= number_format($order['total_pesanan'] ?? 0, 0, ',', '.') ?>
+                            Rp <?= number_format(isset($order['total_pesanan']) ? $order['total_pesanan'] : 0, 0, ',', '.') ?>
                         </strong>
                     </div>
 
                     <div>
 
                         <!-- STATUS PEMBAYARAN -->
-                        <?php if (($order['status_pembayaran'] ?? '') === 'Bayar'): ?>
+                        <?php if ((isset($order['status_pembayaran']) ? $order['status_pembayaran'] : '') === 'Bayar'): ?>
 
                             <span class="badge bg-success">
                                 <i class="fas fa-check-circle"></i>
@@ -190,7 +190,7 @@
                         <br><br>
 
                         <!-- INFORMASI PENGIRIMAN -->
-                        <?php if (($order['status_pembayaran'] ?? '') === 'Bayar'): ?>
+                        <?php if ((isset($order['status_pembayaran']) ? $order['status_pembayaran'] : '') === 'Bayar'): ?>
 
                             <?php if (!empty($order['pengiriman'])): ?>
 
@@ -207,7 +207,7 @@
                                         </small>
 
                                         <strong>
-                                            <?= htmlspecialchars($order['pengiriman']['ekspedisi'] ?? '-') ?>
+                                            <?= htmlspecialchars(isset($order['pengiriman']['ekspedisi']) ? $order['pengiriman']['ekspedisi'] : '-') ?>
                                         </strong>
                                     </div>
 
@@ -217,7 +217,7 @@
                                         </small>
 
                                         <strong>
-                                            <?= htmlspecialchars($order['pengiriman']['no_resi'] ?? '-') ?>
+                                            <?= htmlspecialchars(isset($order['pengiriman']['no_resi']) ? $order['pengiriman']['no_resi'] : '-') ?>
                                         </strong>
                                     </div>
 
@@ -226,7 +226,7 @@
                                             Tanggal Kirim:
                                         </small>
 
-                                        <?= htmlspecialchars($order['pengiriman']['tanggal_kirim'] ?? '-') ?>
+                                        <?= htmlspecialchars(isset($order['pengiriman']['tanggal_kirim']) ? $order['pengiriman']['tanggal_kirim'] : '-') ?>
                                     </div>
 
                                 </div>
@@ -258,7 +258,7 @@
                         <br>
 
                         <!-- TOMBOL PEMBAYARAN -->
-                        <?php if (($order['status_pembayaran'] ?? '') !== 'Bayar'): ?>
+                        <?php if ((isset($order['status_pembayaran']) ? $order['status_pembayaran'] : '') !== 'Bayar'): ?>
 
                             <a
                                 href="<?= base_url('pembayaran/' . $order['id_pesanan']) ?>"

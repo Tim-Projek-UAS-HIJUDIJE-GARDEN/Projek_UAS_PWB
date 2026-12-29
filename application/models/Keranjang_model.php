@@ -1,4 +1,3 @@
-
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
@@ -25,6 +24,16 @@ class Keranjang_model extends CI_Model
     {
         return $this->db
             ->where('id_keranjang', $id_keranjang)
+            ->get($this->table)
+            ->row_array();
+    }
+
+    // Mengambil keranjang berdasarkan ID keranjang dan ID pelanggan
+    public function getKeranjangByIdAndPelanggan($id_keranjang, $pelanggan_id)
+    {
+        return $this->db
+            ->where('id_keranjang', $id_keranjang)
+            ->where('pelanggan_id', $pelanggan_id)
             ->get($this->table)
             ->row_array();
     }
