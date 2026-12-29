@@ -72,3 +72,11 @@ $route['login'] = 'Pelanggan_controller/login';
 $route['register'] = 'Pelanggan_controller/register';
 $route['logout'] = 'Pelanggan_controller/logout';
 $route['profil'] = 'Pelanggan_controller/profil';
+
+$route['produk'] = 'Produk_controller/index';
+$route['produk/(:num)'] = 'Produk_controller/detail/$1';
+
+$route['keranjang'] = 'Keranjang_controller/index';
+$route['keranjang/tambah'] = 'Keranjang_controller/tambah';
+$route['keranjang/ubah'] = 'Keranjang_controller/ubah_keranjang';
+$route['keranjang/hapus'] = 'Keranjang_controller/hapus_produk_keranjang';
