@@ -67,3 +67,8 @@ $route['administrator/produk/tambah_produk'] = 'administrator/Produk_controller/
 $route['administrator/produk/ubah_produk/(:num)'] = 'administrator/Produk_controller/ubah_produk/$1';
 $route['administrator/produk/hapus/(:num)'] = 'administrator/Produk_controller/hapus_produk/$1';
 $route['administrator/produk/hapus_gambar_produk/(:num)/(:num)'] = 'administrator/Produk_controller/hapus_gambar_produk/$1/$2';
+
+$route['login'] = 'Pelanggan_controller/login';
+$route['register'] = 'Pelanggan_controller/register';
+$route['logout'] = 'Pelanggan_controller/logout';
+$route['profil'] = 'Pelanggan_controller/profil';

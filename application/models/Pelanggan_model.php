@@ -1,52 +1,53 @@
 <?php
-defined('BASEPATH') or exit('No direct script access allowed');
+defined('BASEPATH') OR exit('No direct script access allowed');
 
 class Pelanggan_model extends CI_Model
 {
-    private $_table = "pelanggan";
-
-    public function get_all()
+    public function __construct()
     {
-        $query = $this->db->get($this->_table);
-        return $query->result_array();
+        parent::__construct();
+        $this->load->database();
     }
 
+    // Menambahkan pelanggan baru
     public function tambah($data)
     {
-        $this->db->insert($this->_table, $data);
-
-        return ($this->db->affected_rows() != 1) ? false : true;
+        return $this->db->insert('pelanggan', $data);
     }
 
-    public function get_by_id($id)
-    {
-        $this->db->where('id_pelanggan', $id);
-        $query = $this->db->get($this->_table);
-
-        return $query->row_array();
-    }
-
+    // Mencari pelanggan berdasarkan email
     public function get_by_email($email)
     {
-        $this->db->where('email', $email);
-        $query = $this->db->get($this->_table);
-
-        return $query->row_array();
+        return $this->db
+            ->get_where('pelanggan', array('email' => $email))
+            ->row_array();
     }
 
+    // Memeriksa email dan password untuk login
     public function check_login($email, $password)
     {
-        $this->db->where('email', $email);
-        $this->db->where('password', $password);
-
-        return $this->db->get($this->_table)->row_array();
+        return $this->db
+            ->get_where('pelanggan', array(
+                'email' => $email,
+                'password' => $password
+            ))
+            ->row_array();
     }
 
-    public function ubah($data, $id)
+    // Mengambil data pelanggan berdasarkan ID
+    public function get_by_id($id)
+    {
+        return $this->db
+            ->get_where('pelanggan', array(
+                'id_pelanggan' => $id
+            ))
+            ->row_array();
+    }
+
+    // Memperbarui data pelanggan
+    public function update($id, $data)
     {
         $this->db->where('id_pelanggan', $id);
-        $this->db->update($this->_table, $data);
-
-        return ($this->db->affected_rows() >= 0);
+        return $this->db->update('pelanggan', $data);
     }
 }
